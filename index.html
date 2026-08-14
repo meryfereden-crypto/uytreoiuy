@@ -1,0 +1,1691 @@
+<!DOCTYPE html>
+<html lang="am" class="h-full bg-slate-50">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>የግዕዝ እና የሮማን ቁጥሮች ፈተና - Ge'ez & Roman Numerals Assessment</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Noto Sans Ethiopic & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Ethiopic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans Ethiopic', 'sans-serif'],
+                        ethiopic: ['Noto Sans Ethiopic', 'sans-serif']
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            500: '#2563eb',
+                            600: '#1d4ed8',
+                            700: '#1e40af',
+                            800: '#1e3a8a',
+                            900: '#172554',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar and smooth transitions */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        .glass-card { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(8px); }
+        .question-badge { font-feature-settings: "tnum"; }
+    </style>
+</head>
+<body class="h-full flex flex-col font-sans text-slate-800 antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-slate-900 text-white shadow-md border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-500 flex items-center justify-center text-white font-bold text-lg shadow-inner">
+                    ፪0
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-lg font-bold leading-tight">የግዕዝ እና የሮማን ቁጥሮች ፈተና</h1>
+                    <p class="text-xs text-slate-400">Ge'ez & Roman Numerals Assessment</p>
+                </div>
+            </div>
+
+            <!-- Narrator & Audio Controls -->
+            <div class="flex items-center space-x-2 sm:space-x-4">
+                <button id="narratorBtn" onclick="toggleNarrator()" class="flex items-center space-x-2 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition text-xs sm:text-sm border border-slate-700" title="British Female Narrator Toggle">
+                    <i id="narratorIcon" class="fas fa-volume-up text-brand-500"></i>
+                    <span class="hidden sm:inline" id="narratorStatus">Narrator: On (UK)</span>
+                </button>
+                <div id="studentBadge" class="hidden items-center space-x-2 bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-700 text-xs sm:text-sm">
+                    <i class="fas fa-user-circle text-emerald-400"></i>
+                    <span id="navStudentName" class="font-medium text-slate-200">Student</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col justify-between">
+
+        <!-- SECTION 1: Welcome & Student Identification -->
+        <section id="welcomeScreen" class="max-w-2xl mx-auto w-full my-auto py-8">
+            <div class="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+                <div class="bg-gradient-to-r from-brand-800 via-brand-700 to-indigo-800 p-6 sm:p-8 text-white relative">
+                    <div class="absolute top-4 right-4 text-brand-200 opacity-20 text-6xl font-black">
+                        ፭00
+                    </div>
+                    <span class="inline-block px-3 py-1 bg-brand-500/30 backdrop-blur-md rounded-full text-xs font-semibold tracking-wide uppercase text-brand-100 mb-3 border border-brand-400/30">
+                        Official Standard Assessment
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-bold mb-2">የግዕዝ እና የሮማን ቁጥሮች ፈተና</h2>
+                    <p class="text-brand-100 text-sm sm:text-base">
+                        በግዕዝ እና በሮማን ቁጥሮች መሠረታዊ ሕጎችና ምልክቶች ላይ የተዘጋጀ አጠቃላይ የግምገማ ፈተና።
+                    </p>
+                </div>
+
+                <div class="p-6 sm:p-8 space-y-6">
+                    <div class="bg-blue-50/80 rounded-xl p-4 border border-blue-100 text-xs sm:text-sm text-blue-900 space-y-2">
+                        <div class="font-semibold flex items-center text-blue-800">
+                            <i class="fas fa-info-circle mr-2 text-brand-600"></i> የፈተና መመሪያዎች (Exam Instructions):
+                        </div>
+                        <ul class="list-disc pl-5 space-y-1 text-slate-700">
+                            <li>ፈተናው በ 4 ክፍሎች የተከፈሉ 59 ጥያቄዎችን የያዘ ነው። (59 items total)</li>
+                            <li>ምረጡ (40)፣ ማዛመድ (6)፣ እውነት/ሐሰት (5) እና ክፍት ቦታ ሙላ (8)።</li>
+                            <li>እያንዳንዱ ጥያቄ በሁለቱም በአማርኛ እና በእንግሊዝኛ ማብራሪያ የተዘጋጀለት ነው።</li>
+                            <li>A female British voice narrator is integrated for text-to-speech audio guidance.</li>
+                        </ul>
+                    </div>
+
+                    <form id="idForm" onsubmit="startAssessment(event)" class="space-y-4">
+                        <div>
+                            <label for="fullName" class="block text-sm font-semibold text-slate-700 mb-1">
+                                ሙሉ ስም (Full Name) <span class="text-rose-500">*</span>
+                            </label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">
+                                    <i class="fas fa-user"></i>
+                                </span>
+                                <input type="text" id="fullName" required placeholder="ለምሳሌ፡ አበበ በቀለ ደስታ" class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition text-slate-900 text-sm">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="studentId" class="block text-sm font-semibold text-slate-700 mb-1">
+                                የመታወቂያ ቁጥር (Student ID Number) <span class="text-rose-500">*</span>
+                            </label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">
+                                    <i class="fas fa-id-card"></i>
+                                </span>
+                                <input type="text" id="studentId" required placeholder="ለምሳሌ፡ ETH-2026/890" class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition text-slate-900 text-sm">
+                            </div>
+                        </div>
+
+                        <div class="pt-2">
+                            <button type="submit" class="w-full py-4 px-6 bg-brand-600 hover:bg-brand-700 active:bg-brand-800 text-white font-bold rounded-xl shadow-lg shadow-brand-500/30 hover:shadow-brand-500/50 transition duration-200 flex items-center justify-center space-x-2 text-base">
+                                <span>ፈተናውን ጀምር (Start Assessment)</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: Quiz Player Container -->
+        <section id="quizScreen" class="hidden flex-1 flex-col space-y-6">
+            
+            <!-- Question Jump Bar & Overall Progress -->
+            <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-center space-x-3">
+                        <span id="partBadge" class="px-3 py-1 bg-brand-100 text-brand-800 text-xs font-bold rounded-full uppercase tracking-wider">
+                            ክፍል ፩: ምረጡ
+                        </span>
+                        <span class="text-xs text-slate-500 font-medium">
+                            ጥያቄ <span id="currentQNum" class="text-slate-900 font-bold">1</span> ከ <span class="text-slate-900 font-bold">59</span>
+                        </span>
+                    </div>
+
+                    <!-- Progress Bar -->
+                    <div class="flex items-center space-x-3 flex-1 max-w-xs">
+                        <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
+                            <div id="progressBar" class="bg-brand-600 h-2.5 rounded-full transition-all duration-300" style="width: 1.7%;"></div>
+                        </div>
+                        <span id="progressPercent" class="text-xs font-bold text-slate-700 min-w-[36px]">2%</span>
+                    </div>
+
+                    <!-- Quick Jump Drawer Toggle Button -->
+                    <button onclick="toggleJumpGrid()" class="inline-flex items-center text-xs font-semibold text-brand-600 hover:text-brand-800 bg-brand-50 hover:bg-brand-100 px-3 py-1.5 rounded-lg transition border border-brand-200">
+                        <i class="fas fa-th mr-1.5"></i> Jump Grid
+                    </button>
+                </div>
+
+                <!-- Collapsible Question Navigation Grid -->
+                <div id="jumpGridContainer" class="hidden pt-3 border-t border-slate-100">
+                    <div class="text-xs font-semibold text-slate-500 mb-2 flex items-center justify-between">
+                        <span>ወደ ሚፈልጉት ጥያቄ ይለፉ (Jump directly to any question):</span>
+                        <div class="flex items-center space-x-3 text-[11px]">
+                            <span class="flex items-center"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 mr-1"></span> Answered</span>
+                            <span class="flex items-center"><span class="w-2.5 h-2.5 rounded-full bg-slate-200 border border-slate-400 mr-1"></span> Pending</span>
+                        </div>
+                    </div>
+                    <div id="jumpGrid" class="grid grid-cols-8 sm:grid-cols-12 md:grid-cols-15 gap-1.5 max-h-40 overflow-y-auto p-1">
+                        <!-- Populated dynamically by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Question Card -->
+            <div id="questionCard" class="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden flex-1 flex flex-col justify-between">
+                
+                <div class="p-6 sm:p-8 space-y-6">
+                    <!-- Question Header & Audio Trigger -->
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="space-y-1">
+                            <span id="questionSectionTitle" class="text-xs font-bold uppercase text-slate-400 tracking-wider">
+                                Multiple Choice Question
+                            </span>
+                            <h3 id="questionText" class="text-lg sm:text-xl font-bold text-slate-900 leading-relaxed font-ethiopic">
+                                Loading Question...
+                            </h3>
+                        </div>
+                        <button id="readQuestionBtn" onclick="readActiveQuestion()" class="p-3 bg-brand-50 hover:bg-brand-100 text-brand-600 rounded-xl transition flex-shrink-0" title="Listen to English version / explanation in British female voice">
+                            <i class="fas fa-volume-high text-lg"></i>
+                        </button>
+                    </div>
+
+                    <!-- Dynamic Options Area -->
+                    <div id="optionsContainer" class="space-y-3 pt-2">
+                        <!-- Rendered by JS depending on question type -->
+                    </div>
+
+                    <!-- Instant Feedback & Bilingual Explanation Box -->
+                    <div id="explanationBox" class="hidden rounded-xl p-5 border transition-all duration-300">
+                        <div class="flex items-center space-x-2 font-bold mb-2 text-sm" id="feedbackTitle">
+                            <!-- Feedback icon and title -->
+                        </div>
+                        <div class="space-y-3 text-sm leading-relaxed">
+                            <div class="bg-white/80 p-3 rounded-lg border border-slate-200/60">
+                                <span class="font-bold text-slate-900 block mb-1">🇪🇹 አማርኛ ማብራሪያ (Amharic Explanation):</span>
+                                <p id="amharicExplanation" class="text-slate-800 font-ethiopic"></p>
+                            </div>
+                            <div class="bg-white/80 p-3 rounded-lg border border-slate-200/60">
+                                <span class="font-bold text-slate-900 block mb-1">🇬🇧 English Explanation:</span>
+                                <p id="englishExplanation" class="text-slate-700 italic"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Controls Footer -->
+                <div class="bg-slate-50 px-6 py-4 border-t border-slate-200 flex items-center justify-between gap-3">
+                    <button id="backBtn" onclick="prevQuestion()" class="px-5 py-2.5 bg-white border border-slate-300 hover:bg-slate-100 active:bg-slate-200 text-slate-700 font-semibold rounded-xl transition text-sm flex items-center space-x-2 disabled:opacity-40 disabled:cursor-not-allowed">
+                        <i class="fas fa-arrow-left"></i>
+                        <span>ተመለስ (Back)</span>
+                    </button>
+
+                    <div class="flex items-center space-x-2">
+                        <button id="skipBtn" onclick="nextQuestion(true)" class="px-4 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold rounded-xl transition text-sm flex items-center space-x-1">
+                            <span>ዝለል (Skip)</span>
+                            <i class="fas fa-forward text-xs"></i>
+                        </button>
+                        
+                        <button id="nextBtn" onclick="nextQuestion(false)" class="px-6 py-2.5 bg-brand-600 hover:bg-brand-700 active:bg-brand-800 text-white font-bold rounded-xl shadow-md transition text-sm flex items-center space-x-2">
+                            <span id="nextBtnText">ቀጣይ (Next)</span>
+                            <i id="nextBtnIcon" class="fas fa-arrow-right"></i>
+                        </button>
+
+                        <button id="submitBtn" onclick="confirmSubmitQuiz()" class="hidden px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-bold rounded-xl shadow-md shadow-emerald-600/30 transition text-sm flex items-center space-x-2">
+                            <i class="fas fa-paper-plane"></i>
+                            <span>ፈተናውን አስረክብ (Submit Quiz)</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 3: Results & Teacher Dashboard -->
+        <section id="resultsScreen" class="hidden flex-1 flex-col space-y-6 max-w-4xl mx-auto w-full">
+            
+            <!-- Score Summary Dashboard Header -->
+            <div class="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+                <div class="bg-gradient-to-r from-slate-900 via-brand-900 to-indigo-950 p-6 sm:p-8 text-white">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                        <div>
+                            <span class="px-3 py-1 bg-emerald-500/20 text-emerald-300 text-xs font-bold rounded-full uppercase tracking-wider border border-emerald-500/30">
+                                Assessment Completed
+                            </span>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold mt-2">የውጤት መግለጫ (Results Dashboard)</h2>
+                            <p class="text-slate-300 text-sm mt-1">
+                                ተፈታኝ (Examinee): <span id="resStudentName" class="font-bold text-white">---</span> | ID: <span id="resStudentId" class="font-bold text-white">---</span>
+                            </p>
+                        </div>
+
+                        <!-- Main Score Circle Badge -->
+                        <div class="flex items-center space-x-4 bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/10">
+                            <div class="text-center">
+                                <div id="resPercentage" class="text-3xl sm:text-4xl font-black text-emerald-400">0%</div>
+                                <div id="resGradeBadge" class="text-xs font-semibold uppercase text-slate-300">Grade: -</div>
+                            </div>
+                            <div class="h-10 w-px bg-white/20"></div>
+                            <div class="text-xs text-slate-200 space-y-1">
+                                <div>ደሞዝ / Score: <span id="resScoreFraction" class="font-bold text-white">0 / 59</span></div>
+                                <div>የፈጀው ጊዜ / Time: <span id="resTimeTaken" class="font-bold text-white">0m 0s</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Button Toolbar -->
+                <div class="p-4 sm:p-6 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <!-- Direct Email Score Button to mesayferedegn2@gmail.com -->
+                        <button onclick="sendScoreEmail()" class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow transition text-xs sm:text-sm flex items-center space-x-2">
+                            <i class="fas fa-envelope"></i>
+                            <span>ውጤት በኢሜይል ላክ (Email Score to Teacher)</span>
+                        </button>
+
+                        <button onclick="window.print()" class="px-4 py-2.5 bg-slate-800 hover:bg-slate-900 text-white font-semibold rounded-xl transition text-xs sm:text-sm flex items-center space-x-2">
+                            <i class="fas fa-print"></i>
+                            <span>ሀርድ ኮፒ አትም (Print Report)</span>
+                        </button>
+                    </div>
+
+                    <button onclick="restartAssessment()" class="px-4 py-2.5 bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 font-semibold rounded-xl transition text-xs sm:text-sm flex items-center space-x-2">
+                        <i class="fas fa-redo"></i>
+                        <span>እንደገና ጀምር (Restart)</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Breakdown by Section -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-1">
+                    <span class="text-xs font-bold text-slate-400 uppercase">ክፍል ፩: ምረጡ (MCQ)</span>
+                    <div id="mcqScore" class="text-xl font-black text-slate-800">0 / 40</div>
+                    <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+                        <div id="mcqBar" class="bg-brand-500 h-1.5 rounded-full" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-1">
+                    <span class="text-xs font-bold text-slate-400 uppercase">ክፍል ፪: ማዛመድ (Matching)</span>
+                    <div id="matchScore" class="text-xl font-black text-slate-800">0 / 6</div>
+                    <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+                        <div id="matchBar" class="bg-indigo-500 h-1.5 rounded-full" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-1">
+                    <span class="text-xs font-bold text-slate-400 uppercase">ክፍል ፫: እውነት/ሐሰት (T/F)</span>
+                    <div id="tfScore" class="text-xl font-black text-slate-800">0 / 5</div>
+                    <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+                        <div id="tfBar" class="bg-purple-500 h-1.5 rounded-full" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-1">
+                    <span class="text-xs font-bold text-slate-400 uppercase">ክፍል ፬: ክፍት ቦታ (Blanks)</span>
+                    <div id="blankScore" class="text-xl font-black text-slate-800">0 / 8</div>
+                    <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+                        <div id="blankBar" class="bg-amber-500 h-1.5 rounded-full" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Question Breakdown Review -->
+            <div class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
+                <div class="p-5 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
+                    <h3 class="font-bold text-slate-800 text-lg flex items-center">
+                        <i class="fas fa-list-check mr-2 text-brand-600"></i>
+                        የጥያቄዎች እና መልሶች ዝርዝር ትንተና (Detailed Review)
+                    </h3>
+                    <span class="text-xs font-medium text-slate-500">59 Items</span>
+                </div>
+                
+                <div id="reviewContainer" class="p-6 divide-y divide-slate-200 space-y-6 max-h-[600px] overflow-y-auto">
+                    <!-- Dynamic review items generated by JS -->
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 text-xs py-4 border-t border-slate-800 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p>የግዕዝ እና የሮማን ቁጥሮች መመርመሪያ ፈተና | Ge'ez & Roman Numerals Educational Assessment Platform</p>
+            <p class="mt-1 text-slate-500">Instructor Email: mesayferedegn2@gmail.com</p>
+        </div>
+    </footer>
+
+    <script>
+        
+        // Comprehensive Question Dataset containing all 59 items from prompt
+        const quizData = [
+            // PART 1: MCQ (1 to 40)
+            {
+                id: 1,
+                part: "ክፍል ፩፡ ምረጡ (Multiple Choice)",
+                type: "mcq",
+                question: "1. የግዕዝ ቁጥር ስርዓት ከሚከተሉት አባባሎች የትኛው እውነት ነው?",
+                options: [
+                    "A. የዜሮ (0) ምልክት የለውም",
+                    "B. ዜሮን ለመግለጽ 'ዐ' የሚል ምልክት ይጠቀማል",
+                    "C. በ10 መሠረት ላይ የተመሠረተ የቦታ እሴት (Place value) አለው",
+                    "D. ከሮማን ቁጥር ጋር ምንም ተመሳሳይነት የለውም"
+                ],
+                answer: "A",
+                expAm: "የግዕዝ ቁጥር ስርዓት የዜሮ (0) ምልክት የለውም። እንዲሁም የቦታ እሴት (Place Value) ስርዓትን አይከተልም።",
+                expEn: "The Ge'ez numerical system does not possess a symbol for zero (0) nor does it rely on place value."
+            },
+            {
+                id: 2,
+                part: "ክፍል ፩፡ ምረጡ (Multiple Choice)",
+                type: "mcq",
+                question: "2. በግዕዝ ቁጥር ስርዓት የመቶ (100) ምልክት የትኛው ነው?",
+                options: [
+                    "A. ፲",
+                    "B. ፻",
+                    "C. ፼",
+                    "D. ፺"
+                ],
+                answer: "B",
+                expAm: "'፻' የመቶ (100) ምልክት ሲሆን፤ '፲' የአስር (10)፣ '፺' የዘጠና (90) እና '፼' ለአስር ሺህ (10,000) ያገለግላሉ።",
+                expEn: "The symbol '፻' represents 100. '፲' is 10, '፺' is 90, and '፼' is 10,000."
+            },
+            {
+                id: 3,
+                part: "ክፍል ፩፡ ምረጡ (Multiple Choice)",
+                type: "mcq",
+                question: "3. በሮማን ቁጥር ስርዓት የ 'D' እሴት ስንት ነው?",
+                options: [
+                    "A. 50",
+                    "B. 100",
+                    "C. 500",
+                    "D. 1,000"
+                ],
+                answer: "C",
+                expAm: "በሮማን ቁጥር ስርዓት 'D' የሚወክለው 500 ነው፤ L=50, C=100, M=1,000 ናቸው።",
+                expEn: "In Roman numerals, 'D' equals 500; L=50, C=100, and M=1,000."
+            },
+            {
+                id: 4,
+                part: "ክፍል ፩፡ ምረጡ (Multiple Choice)",
+                type: "mcq",
+                question: "4. በግዕዝ ቁጥር '፵' የሚወክለው ቁጥር የትኛውን ነው?",
+                options: [
+                    "A. 10",
+                    "B. 20",
+                    "C. 30",
+                    "D. 40"
+                ],
+                answer: "D",
+                expAm: "'፵' ማለት አርባ (40) ነው። (፲=10, ፳=20, ፴=30, ፵=40)",
+                expEn: "The Ge'ez symbol '፵' denotes 40. (፲=10, ፳=20, ፴=30, ፵=40)."
+            },
+            {
+                id: 5,
+                part: "ክፍል ፩፡ ምረጡ (Multiple Choice)",
+                type: "mcq",
+                question: "5. በሮማን ቁጥር 'L' የሚወክለው እሴት ስንት ነው?",
+                options: [
+                    "A. 50",
+                    "B. 100",
+                    "C. 500",
+                    "D. 5"
+                ],
+                answer: "A",
+                expAm: "በሮማን ቁጥር 'L' የሚወክለው እሴት 50 ነው።",
+                expEn: "In Roman numerals, 'L' stands for 50."
+            },
+            {
+                id: 6,
+                part: "ክፍል ፩፡ ምረጡ (Multiple Choice)",
+                type: "mcq",
+                question: "6. በግዕዝ ቁጥር አጻጻፍ ሕግ መሠረት 100 እንዴት ይጻፋል?",
+                options: [
+                    "A. ፩፻",
+                    "B. ፻",
+                    "C. ፲፻",
+                    "D. ፩00"
+                ],
+                answer: "B",
+                expAm: "በግዕዝ አጻጻፍ ሕግ መሠረት 100 ሲጻፍ '፻' ብቻ ተብሎ እንጂ '፩፻' ተብሎ አይጻፍም።",
+                expEn: "According to Ge'ez grammar, 100 is written simply as '፻', not '፩፻'."
+            },
+            {
+                id: 7,
+                part: "ክፍል ፩፡ ምረጡ (Multiple Choice)",
+                type: "mcq",
+                question: "7. የአረብ ቁጥር '70' በግዕዝ ምልክት ሲገለጽ የትኛው ነው?",
+                options: [
+                    "A. ፶",
+                    "B. ፷",
+                    "C. ፸",
+                    "D. ፹"
+                ],
+                answer: "C",
+                expAm: "'፸' ማለት ሰባ (70) ነው። (፶=50, ፷=60, ፸=70, ፹=80)",
+                expEn: "The Ge'ez numeral for 70 is '፸'. (፶=50, ፷=60, ፸=70, ፹=80)."
+            },
+            {
+                id: 8,
+                part: "ክፍል ፩፡ ምረጡ (Multiple Choice)",
+                type: "mcq",
+                question: "8. በሮማን ቁጥር የመቀነስ ደንብ መሠረት 'C' ከትልቅ ቁጥር በፊት ሲቀደም መቀነስ የሚቻለው ከየትኞቹ ነው?",
+                options: [
+                    "A. ከ I እና X ብቻ",
+                    "B. ከ X እና L ብቻ",
+                    "C. ከ L እና D ብቻ",
+                    "D. ከ D እና M ብቻ"
+                ],
+                answer: "D",
+                expAm: "'C' (100) መቀነስ የሚቻለው ከ D (500) እና M (1,000) በፊት ሲቀደሙ ብቻ ነው (ለምሳሌ CD=400, CM=900)።",
+                expEn: "'C' (100) can only be subtracted from 'D' (500) and 'M' (1000), creating CD (400) and CM (900)."
+            },
+            {
+                id: 9,
+                part: "ክፍል ፩፡ ምረጡ (Multiple Choice)",
+                type: "mcq",
+                question: "9. በግዕዝ ቁጥር '፼' የሚወክለው እሴት ስንት ነው?",
+                options: [
+                    "A. 10,000",
+                    "B. 1,000",
+                    "C. 100",
+                    "D. 100,000"
+                ],
+                answer: "A",
+                expAm: "'፼' (እልፍ) የሚወክለው 10,000 (አስር ሺህ) ነው።",
+                expEn: "The symbol '፼' (Myriad) represents 10,000 in Ge'ez."
+            },
+            {
+                id: 10,
+                part: "ክፍል ፩፡ ምረጡ (Multiple Choice)",
+                type: "mcq",
+                question: "10. የሮማን ቁጥር 'IX' እሴት ስንት ነው?",
+                options: [
+                    "A. 11",
+                    "B. 9",
+                    "C. 4",
+                    "D. 6"
+                ],
+                answer: "B",
+                expAm: "I (1) ከ X (10) በፊት ስለመጣ ይቀነሳል፤ 10 - 1 = 9።",
+                expEn: "Since 'I' appears before 'X', it is subtracted: 10 - 1 = 9."
+            },
+            {
+                id: 11,
+                part: "ክፍል ፩፡ ምረጡ (Multiple Choice)",
+                type: "mcq",
+                question: "11. በግዕዝ ቁጥር አጻጻፍ 1,000 (አንድ ሺህ) እንዴት ይጻፋል?",
+                options: [
+                    "A. ፩፻",
+                    "B. ፩፼",
+                    "C. ፲፻",
+                    "D. ፻፻"
+                ],
+                answer: "C",
+                expAm: "በግዕዝ ቁጥር 1,000 የሚጻፈው '፲፻' (አስር መቶ = 10 x 100 = 1,000) ተብሎ ነው።",
+                expEn: "In Ge'ez, 1,000 is represented as '፲፻' (10 x 100)."
+            },
+            {
+                id: 12,
+                part: "ክፍል ፩፡ ምረጡ (Multiple Choice)",
+                type: "mcq",
+                question: "12. ከሚከተሉት የሮማን ቁጥሮች ውስጥ በጭራሽ ሊደገሙ የማይችሉት የትኞቹ ናቸው?",
+                options: [
+                    "A. I, X, C",
+                    "B. X, C, M",
+                    "C. I, V, X",
+                    "D. V, L, D"
+                ],
+                answer: "D",
+                expAm: "በሮማን ቁጥር V (5)፣ L (50) እና D (500) በጭራሽ ሊደገሙ አይችሉም።",
+                expEn: "In Roman numerals, V (5), L (50), and D (500) can never be repeated."
+            },
+            {
+                id: 13,
+                part: "ክፍል ፩፡ ምረጡ (Multiple Choice)",
+                type: "mcq",
+                question: "13. በሮማን ቁጥር 'XC' የሚያመለክተው ቁጥር የትኛውን ነው?",
+                options: [
+                    "A. 90",
+                    "B. 110",
+                    "C. 40",
+                    "D. 60"
+                ],
+                answer: "A",
+                expAm: "X (10) ከ C (100) በፊት ስለመጣ መቀነስ ነው፡ 100 - 10 = 90።",
+                expEn: "X (10) placed before C (100) indicates subtraction: 100 - 10 = 90."
+            },
+            {
+                id: 14,
+                part: "ክፍል ፩፡ ምረጡ (Multiple Choice)",
+                type: "mcq",
+                question: "14. የአረብ ቁጥር '42' በግዕዝ ሲጻፍ የትኛው ነው?",
+                options: [
+                    "A. ፬፪",
+                    "B. ፵፪",
+                    "C. ፪፵",
+                    "D. ፲፬"
+                ],
+                answer: "B",
+                expAm: "40=፵ እና 2=፪ በመሆናቸው አብረው ሲጻፉ '፵፪' ይሆናሉ።",
+                expEn: "Combining 40 (፵) and 2 (፪) gives '፵፪' for 42."
+            },
+            {
+                id: 15,
+                part: "ክፍል ፩፡ ምረጡ (Multiple Choice)",
+                type: "mcq",
+                question: "15. በሮማን ቁጥር ከአንድ ምልክት በላይ አግድም መስመር (Vinculum) ማድረግ ዋጋውን በስንት ያበዛዋል?",
+                options: [
+                    "A. በ 10",
+                    "B. በ 100",
+                    "C. በ 1,000",
+                    "D. በ 10,000"
+                ],
+                answer: "C",
+                expAm: "በሮማን ቁጥር ከላይ የሚደረግ አግድም መስመር (Vinculum) የቁጥሩን እሴት በ 1,000 ያበዛዋል።",
+                expEn: "A horizontal bar (Vinculum) over a Roman numeral multiplies its base value by 1,000."
+            },
+            {
+                id: 16,
+                part: "ክፍል ፩፡ ምረጡ (Multiple Choice)",
+                type: "mcq",
+                question: "16. በግዕዝ ቁጥር '፺፱' ስንት ነው?",
+                options: [
+                    "A. 19",
+                    "B. 89",
+                    "C. 91",
+                    "D. 99"
+                ],
+                answer: "D",
+                expAm: "፺ (90) + ፱ (9) = 99 (ዘጠና ዘጠኝ)።",
+                expEn: "፺ (90) plus ፱ (9) equals 99."
+            },
+            {
+                id: 17,
+                part: "ክፍል ፩፡ ምረጡ (Multiple Choice)",
+                type: "mcq",
+                question: "17. በሮማን ቁጥር 'CD' ስንት ነው?",
+                options: [
+                    "A. 400",
+                    "B. 600",
+                    "C. 90",
+                    "D. 500"
+                ],
+                answer: "A",
+                expAm: "C (100) ከ D (500) በፊት ስለቀደመ መቀነስ ነው፡ 500 - 100 = 400።",
+                expEn: "C (100) before D (500) represents 500 - 100 = 400."
+            },
+            {
+                id: 18,
+                part: "ክፍል ፩፡ ምረጡ (Multiple Choice)",
+                type: "mcq",
+                question: "18. የአረብ ቁጥር '200' በግዕዝ እንዴት ይጻፋል?",
+                options: [
+                    "A. ፻፪",
+                    "B. ፪፻",
+                    "C. ፪00",
+                    "D. ፲፪"
+                ],
+                answer: "B",
+                expAm: "200 ሲጻፍ ፪ (2) ከ ፻ (100) በፊት ይመጣል፡ '፪፻' (2 x 100)።",
+                expEn: "200 is written by prefixing 2 (፪) to 100 (፻), producing '፪፻'."
+            },
+            {
+                id: 19,
+                part: "ክፍል ፩፡ ምረጡ (Multiple Choice)",
+                type: "mcq",
+                question: "19. ከሚከተሉት የሮማን ቁጥር መቀነስ ደንቦች የትኛው ስህተት ነው?",
+                options: [
+                    "A. I መቀነስ የሚቻለው ከ V እና X ብቻ ነው",
+                    "B. X መቀነስ የሚቻለው ከ L እና C ብቻ ነው",
+                    "C. V መቀነስ የሚቻለው ከ X እና L ብቻ ነው",
+                    "D. C መቀነስ የሚቻለው ከ D እና M ብቻ ነው"
+                ],
+                answer: "C",
+                expAm: "V (5) በጭራሽ ከማንኛውም ቁጥር አይቀነስም። ስለዚህ C ስህተት ነው።",
+                expEn: "'V' (5) is never used as a subtractive numeral. Thus statement C is incorrect."
+            },
+            {
+                id: 20,
+                part: "ክፍል ፩፡ ምረጡ (Multiple Choice)",
+                type: "mcq",
+                question: "20. በግዕዝ ቁጥር '፲፼' ስንት ነው?",
+                options: [
+                    "A. 1,000",
+                    "B. 10,000",
+                    "C. 100",
+                    "D. 100,000"
+                ],
+                answer: "D",
+                expAm: "፲ (10) x ፼ (10,000) = 100,000 (መቶ ሺህ)።",
+                expEn: "፲ (10) multiplied by ፼ (10,000) equals 100,000."
+            },
+            {
+                id: 21,
+                part: "ክፍል ፩፡ ምረጡ (Multiple Choice)",
+                type: "mcq",
+                question: "21. የሮማን ቁጥር 'VIII' ስንት ነው?",
+                options: [
+                    "A. 8",
+                    "B. 12",
+                    "C. 7",
+                    "D. 13"
+                ],
+                answer: "A",
+                expAm: "V (5) + I (1) + I (1) + I (1) = 8።",
+                expEn: "V (5) plus three I's (3) equals 8."
+            },
+            {
+                id: 22,
+                part: "ክፍል ፩፡ ምረጡ (Multiple Choice)",
+                type: "mcq",
+                question: "22. በግዕዝ ቁጥር '፯' የትኛውን አረብ ቁጥር ይወክላል?",
+                options: [
+                    "A. 6",
+                    "B. 7",
+                    "C. 8",
+                    "D. 70"
+                ],
+                answer: "B",
+                expAm: "'፯' የሚወክለው ቁጥር 7 (ሰባት) ነው።",
+                expEn: "The Ge'ez digit '፯' corresponds to 7."
+            },
+            {
+                id: 23,
+                part: "ክፍል ፩፡ ምረጡ (Multiple Choice)",
+                type: "mcq",
+                question: "23. በሮማን ቁጥር 'M' የሚወክለው እሴት ስንት ነው?",
+                options: [
+                    "A. 100",
+                    "B. 500",
+                    "C. 1,000",
+                    "D. 5,000"
+                ],
+                answer: "C",
+                expAm: "በሮማን ቁጥር 'M' የሚወክለው እሴት 1,000 ነው።",
+                expEn: "'M' stands for 1,000 in Roman numerals."
+            },
+            {
+                id: 24,
+                part: "ክፍል ፩፡ ምረጡ (Multiple Choice)",
+                type: "mcq",
+                question: "24. በሮማን ቁጥር ስርዓት I, X, C እና M በተከታታይ ቢወጡ እስከ ስንት ጊዜ ብቻ ሊደገሙ ይችላሉ?",
+                options: [
+                    "A. 1 ጊዜ",
+                    "B. 2 ጊዜ",
+                    "C. 4 ጊዜ",
+                    "D. 3 ጊዜ"
+                ],
+                answer: "D",
+                expAm: "I, X, C እና M በተከታታይ እስከ 3 ጊዜ ብቻ ነው ሊደገሙ የሚችሉት (ለምሳሌ III=3, XXX=30)።",
+                expEn: "I, X, C, and M may be repeated consecutively a maximum of 3 times."
+            },
+            {
+                id: 25,
+                part: "ክፍል ፩፡ ምረጡ (Multiple Choice)",
+                type: "mcq",
+                question: "25. በግዕዝ ቁጥር '፳፻፳፮' የትኛውን ዓመተ ምሕረት/ቁጥር ይወክላል?",
+                options: [
+                    "A. 2,026",
+                    "B. 226",
+                    "C. 20,026",
+                    "D. 2,260"
+                ],
+                answer: "A",
+                expAm: "፳፻ (20x100=2000) + ፳፮ (26) = 2026።",
+                expEn: "፳፻ (20x100=2000) plus ፳፮ (26) represents 2026."
+            },
+            {
+                id: 26,
+                part: "ክፍል ፩፡ ምረጡ (Multiple Choice)",
+                type: "mcq",
+                question: "26. በሮማን ቁጥር 'XL' ስንት ነው?",
+                options: [
+                    "A. 60",
+                    "B. 40",
+                    "C. 90",
+                    "D. 50"
+                ],
+                answer: "B",
+                expAm: "X (10) ከ L (50) በፊት ስለመጣ መቀነስ ነው፡ 50 - 10 = 40።",
+                expEn: "X (10) subtracted from L (50) yields 40."
+            },
+            {
+                id: 27,
+                part: "ክፍል ፩፡ ምረጡ (Multiple Choice)",
+                type: "mcq",
+                question: "27. የአረብ ቁጥር '1,000,000' (አንድ ሚሊዮን) በግዕዝ ቁጥር እንዴት ይጻፋል?",
+                options: [
+                    "A. ፲፼",
+                    "B. ፼፼",
+                    "C. ፻፼",
+                    "D. ፲፻፼"
+                ],
+                answer: "C",
+                expAm: "1,000,000 = 100 x 10,000 በመሆኑ '፻፼' ተብሎ ይጻፋል።",
+                expEn: "One million is written as '፻፼' (100 x 10,000)."
+            },
+            {
+                id: 28,
+                part: "ክፍል ፩፡ ምረጡ (Multiple Choice)",
+                type: "mcq",
+                question: "28. በሮማን ቁጥር 'V̄' (ከላይ መስመር ያለው V) እሴቱ ስንት ነው?",
+                options: [
+                    "A. 5",
+                    "B. 50",
+                    "C. 500",
+                    "D. 5,000"
+                ],
+                answer: "D",
+                expAm: "V=5 ሲሆን ከላይ አግድም መስመር ሲኖረው በ 1,000 ይበዛል፡ 5 x 1,000 = 5,000።",
+                expEn: "V with a Vinculum bar represents 5 x 1,000 = 5,000."
+            },
+            {
+                id: 29,
+                part: "ክፍል ፩፡ ምረጡ (Multiple Choice)",
+                type: "mcq",
+                question: "29. በግዕዝ ቁጥር '፹' ስንት ነው?",
+                options: [
+                    "A. 80",
+                    "B. 8",
+                    "C. 800",
+                    "D. 18"
+                ],
+                answer: "A",
+                expAm: "'፹' የሚወክለው ሰማንያ (80) ነው።",
+                expEn: "The Ge'ez symbol '፹' represents 80."
+            },
+            {
+                id: 30,
+                part: "ክፍል ፩፡ ምረጡ (Multiple Choice)",
+                type: "mcq",
+                question: "30. በሮማን ቁጥር 'CM' የሚያመለክተው ቁጥር የትኛውን ነው?",
+                options: [
+                    "A. 1,100",
+                    "B. 900",
+                    "C. 400",
+                    "D. 1,000"
+                ],
+                answer: "B",
+                expAm: "C (100) ከ M (1,000) በፊት ሲቀደም፡ 1,000 - 100 = 900።",
+                expEn: "C before M represents 1,000 - 100 = 900."
+            },
+            {
+                id: 31,
+                part: "ክፍል ፩፡ ምረጡ (Multiple Choice)",
+                type: "mcq",
+                question: "31. በግዕዝ ቁጥር '፪፻፵፪' ስንት ነው?",
+                options: [
+                    "A. 240",
+                    "B. 2042",
+                    "C. 242",
+                    "D. 224"
+                ],
+                answer: "C",
+                expAm: "፪፻ (200) + ፵ (40) + ፪ (2) = 242።",
+                expEn: "፪፻ (200) + ፵ (40) + ፪ (2) equals 242."
+            },
+            {
+                id: 32,
+                part: "ክፍል ፩፡ ምረጡ (Multiple Choice)",
+                type: "mcq",
+                question: "32. ከሚከተሉት የሮማን ቁጥር አጻጻፎች የትኛው ህግን የጠበቀ እና ትክክል ነው?",
+                options: [
+                    "A. IIX (ለ 8)",
+                    "B. VV (ለ 10)",
+                    "C. IL (ለ 49)",
+                    "D. VIII (ለ 8)"
+                ],
+                answer: "D",
+                expAm: "'VIII' (5+1+1+1=8) ትክክለኛ ህግን የጠበቀ አጻጻፍ ነው። (IIX, VV, IL ህግ የሚጥሱ ናቸው)።",
+                expEn: "'VIII' is the valid Roman numeral for 8. (IIX, VV, and IL violate syntax rules)."
+            },
+            {
+                id: 33,
+                part: "ክፍል ፩፡ ምረጡ (Multiple Choice)",
+                type: "mcq",
+                question: "33. የአረብ ቁጥር '15' በግዕዝ ሲጻፍ የትኛው ነው?",
+                options: [
+                    "A. ፲፭",
+                    "B. ፩፭",
+                    "C. ፭፲",
+                    "D. ፭0"
+                ],
+                answer: "A",
+                expAm: "10 (፲) + 5 (፭) = ፲፭ (አስራ አምስት)።",
+                expEn: "10 (፲) plus 5 (፭) forms '፲፭' for 15."
+            },
+            {
+                id: 34,
+                part: "ክፍል ፩፡ ምረጡ (Multiple Choice)",
+                type: "mcq",
+                question: "34. በሮማን ቁጥር 'MMXXVI' የትኛውን ቁጥር ይወክላል?",
+                options: [
+                    "A. 2016",
+                    "B. 2026",
+                    "C. 2206",
+                    "D. 2036"
+                ],
+                answer: "B",
+                expAm: "MM (2,000) + XX (20) + VI (6) = 2,026።",
+                expEn: "MM (2,000) + XX (20) + VI (6) = 2,026."
+            },
+            {
+                id: 35,
+                part: "ክፍል ፩፡ ምረጡ (Multiple Choice)",
+                type: "mcq",
+                question: "35. በግዕዝ ቁጥር '፮' ስንት ነው?",
+                options: [
+                    "A. 4",
+                    "B. 5",
+                    "C. 6",
+                    "D. 8"
+                ],
+                answer: "C",
+                expAm: "'፮' የሚወክለው ስድስት (6) ነው።",
+                expEn: "The Ge'ez symbol '፮' represents 6."
+            },
+            {
+                id: 36,
+                part: "ክፍል ፩፡ ምረጡ (Multiple Choice)",
+                type: "mcq",
+                question: "36. በሮማን ቁጥር ሊቀነሱ የሚችሉት የትኞቹ ቁጥሮች ብቻ ናቸው?",
+                options: [
+                    "A. V, L, D",
+                    "B. I, V, X",
+                    "C. X, L, C",
+                    "D. የ 10 ብዜቶች (I, X, C)"
+                ],
+                answer: "D",
+                expAm: "በሮማን ቁጥር መቀነስ የሚቻሉት የ10 ብዜት የሆኑት I, X, C (እና M) ብቻ ናቸው።",
+                expEn: "Only powers of 10 (I, X, C) can be used subtractively in Roman numerals."
+            },
+            {
+                id: 37,
+                part: "ክፍል ፩፡ ምረጡ (Multiple Choice)",
+                type: "mcq",
+                question: "37. በግዕዝ ቁጥር '፶' የሚያመለክተው ቁጥር የትኛውን ነው?",
+                options: [
+                    "A. 50",
+                    "B. 5",
+                    "C. 500",
+                    "D. 15"
+                ],
+                answer: "A",
+                expAm: "'፶' የሚወክለው ሀምሳ (50) ነው።",
+                expEn: "The Ge'ez numeral '፶' stands for 50."
+            },
+            {
+                id: 38,
+                part: "ክፍል ፩፡ ምረጡ (Multiple Choice)",
+                type: "mcq",
+                question: "38. በሮማን ቁጥር 'CL' ስንት ነው?",
+                options: [
+                    "A. 105",
+                    "B. 150",
+                    "C. 200",
+                    "D. 90"
+                ],
+                answer: "B",
+                expAm: "C (100) + L (50) = 150 (መቶ ሀምሳ)።",
+                expEn: "C (100) plus L (50) equals 150."
+            },
+            {
+                id: 39,
+                part: "ክፍል ፩፡ ምረጡ (Multiple Choice)",
+                type: "mcq",
+                question: "39. በግዕዝ ቁጥር '፱' ስንት ነው?",
+                options: [
+                    "A. 7",
+                    "B. 8",
+                    "C. 9",
+                    "D. 90"
+                ],
+                answer: "C",
+                expAm: "'፱' የሚወክለው ዘጠኝ (9) ነው።",
+                expEn: "The symbol '፱' equals 9 in Ge'ez."
+            },
+            {
+                id: 40,
+                part: "ክፍል ፩፡ ምረጡ (Multiple Choice)",
+                type: "mcq",
+                question: "40. በሮማን ቁጥር 'X̄' (ከላይ መስመር ያለው X) እሴቱ ስንት ነው?",
+                options: [
+                    "A. 10",
+                    "B. 100",
+                    "C. 1,000",
+                    "D. 10,000"
+                ],
+                answer: "D",
+                expAm: "X=10 ሲሆን ከላይ አግድም መስመር (Vinculum) ስላለው 10 x 1,000 = 10,000 ይሆናል።",
+                expEn: "X (10) with a Vinculum bar represents 10 x 1,000 = 10,000."
+            },
+
+            // PART 2: MATCHING (41 to 46)
+            {
+                id: 41,
+                part: "ክፍል ፪፡ ማዛመድ (Matching)",
+                type: "matching",
+                question: "41. ማዛመድ ጥያቄ 1: '2,026 በግዕዝ ቁጥር' ከየትኛው ጋር ይዛመዳል?",
+                options: [
+                    "ሀ. MMXXVI",
+                    "ለ. ፳፻፳፮",
+                    "ሐ. X̄",
+                    "መ. ፼",
+                    "ሠ. ፪፻፵፪",
+                    "ረ. CD"
+                ],
+                answer: "ለ",
+                expAm: "2,026 በግዕዝ ቁጥር ሲጻፍ '፳፻፳፮' (ለ) ይሆናል።",
+                expEn: "2,026 in Ge'ez numerals is written as '፳፻፳፮' (Choice ለ)."
+            },
+            {
+                id: 42,
+                part: "ክፍል ፪፡ ማዛመድ (Matching)",
+                type: "matching",
+                question: "42. ማዛመድ ጥያቄ 2: '2,026 በሮማን ቁጥር' ከየትኛው ጋር ይዛመዳል?",
+                options: [
+                    "ሀ. MMXXVI",
+                    "ለ. ፳፻፳፮",
+                    "ሐ. X̄",
+                    "መ. ፼",
+                    "ሠ. ፪፻፵፪",
+                    "ረ. CD"
+                ],
+                answer: "ሀ",
+                expAm: "2,026 በሮማን ቁጥር ሲጻፍ 'MMXXVI' (ሀ) ይሆናል።",
+                expEn: "2,026 in Roman numerals is 'MMXXVI' (Choice ሀ)."
+            },
+            {
+                id: 43,
+                part: "ክፍል ፪፡ ማዛመድ (Matching)",
+                type: "matching",
+                question: "43. ማዛመድ ጥያቄ 3: '10,000 በግዕዝ ቁጥር' ከየትኛው ጋር ይዛመዳል?",
+                options: [
+                    "ሀ. MMXXVI",
+                    "ለ. ፳፻፳፮",
+                    "ሐ. X̄",
+                    "መ. ፼",
+                    "ሠ. ፪፻፵፪",
+                    "ረ. CD"
+                ],
+                answer: "መ",
+                expAm: "10,000 በግዕዝ ቁጥር '፼' (እልፍ) (መ) ነው።",
+                expEn: "10,000 in Ge'ez is represented by '፼' (Choice መ)."
+            },
+            {
+                id: 44,
+                part: "ክፍል ፪፡ ማዛመድ (Matching)",
+                type: "matching",
+                question: "44. ማዛመድ ጥያቄ 4: '10,000 በሮማን ቁጥር (በቪንኩለም)' ከየትኛው ጋር ይዛመዳል?",
+                options: [
+                    "ሀ. MMXXVI",
+                    "ለ. ፳፻፳፮",
+                    "ሐ. X̄",
+                    "መ. ፼",
+                    "ሠ. ፪፻፵፪",
+                    "ረ. CD"
+                ],
+                answer: "ሐ",
+                expAm: "10,000 በሮማን ቁጥር ከላይ መስመር ያለው 'X̄' (ሐ) ነው።",
+                expEn: "10,000 in Roman numerals using a Vinculum is 'X̄' (Choice ሐ)."
+            },
+            {
+                id: 45,
+                part: "ክፍል ፪፡ ማዛመድ (Matching)",
+                type: "matching",
+                question: "45. ማዛመድ ጥያቄ 5: '400 በሮማን ቁጥር' ከየትኛው ጋር ይዛመዳል?",
+                options: [
+                    "ሀ. MMXXVI",
+                    "ለ. ፳፻፳፮",
+                    "ሐ. X̄",
+                    "መ. ፼",
+                    "ሠ. ፪፻፵፪",
+                    "ረ. CD"
+                ],
+                answer: "ረ",
+                expAm: "400 በሮማን ቁጥር 'CD' (500-100) (ረ) ነው።",
+                expEn: "400 in Roman numerals is 'CD' (Choice ረ)."
+            },
+            {
+                id: 46,
+                part: "ክፍል ፪፡ ማዛመድ (Matching)",
+                type: "matching",
+                question: "46. ማዛመድ ጥያቄ 6: '242 በግዕዝ ቁጥር' ከየትኛው ጋር ይዛመዳል?",
+                options: [
+                    "ሀ. MMXXVI",
+                    "ለ. ፳፻፳፮",
+                    "ሐ. X̄",
+                    "መ. ፼",
+                    "ሠ. ፪፻፵፪",
+                    "ረ. CD"
+                ],
+                answer: "ሠ",
+                expAm: "242 በግዕዝ ቁጥር ሲጻፍ '፪፻፵፪' (ሠ) ይሆናል።",
+                expEn: "242 in Ge'ez numerals is '፪፻፵፪' (Choice ሠ)."
+            },
+
+            // PART 3: TRUE / FALSE (47 to 51)
+            {
+                id: 47,
+                part: "ክፍል ፫፡ እውነት ወይም ሐሰት (True/False)",
+                type: "tf",
+                question: "47. በግዕዝ ቁጥር አጻጻፍ ሕግ መሠረት 100 የሚጻፈው '፩፻' ተብሎ ነው።",
+                options: ["እውነት (True)", "ሐሰት (False)"],
+                answer: "ሐሰት (False)",
+                expAm: "ሐሰት! 100 የሚጻፈው '፻' ተብሎ ብቻ እንጂ '፩፻' ተብሎ አይደለም።",
+                expEn: "False! 100 is written solely as '፻', without the prefix '፩'."
+            },
+            {
+                id: 48,
+                part: "ክፍል ፫፡ እውነት ወይም ሐሰት (True/False)",
+                type: "tf",
+                question: "48. በሮማን ቁጥር ስርዓት V፣ L እና D በጭራሽ ተከታታይነት ባለው መልኩ ሊደገሙ አይችሉም።",
+                options: ["እውነት (True)", "ሐሰት (False)"],
+                answer: "እውነት (True)",
+                expAm: "እውነት! V (5)፣ L (50) እና D (500) በጭራሽ አይደገሙም።",
+                expEn: "True! Symbols V, L, and D are never repeated."
+            },
+            {
+                id: 49,
+                part: "ክፍል ፫፡ እውነት ወይም ሐሰት (True/False)",
+                type: "tf",
+                question: "49. የግዕዝ ቁጥር ስርዓት የዜሮ (0) ምልክት አለው።",
+                options: ["እውነት (True)", "ሐሰት (False)"],
+                answer: "ሐሰት (False)",
+                expAm: "ሐሰት! የግዕዝ ቁጥር ስርዓት የዜሮ (0) ምልክት የለውም።",
+                expEn: "False! The Ge'ez numerical system does not contain a symbol for zero."
+            },
+            {
+                id: 50,
+                part: "ክፍል ፫፡ እውነት ወይም ሐሰት (True/False)",
+                type: "tf",
+                question: "50. በሮማን ቁጥር የመቀነስ ደንብ መሠረት ከአንድ በላይ የሆነ ትንሽ ምልክት ከትልቅ ምልክት በፊት ሊቀደም አይችልም (ለምሳሌ 8 በ IIX አይጻፍም)።",
+                options: ["እውነት (True)", "ሐሰት (False)"],
+                answer: "እውነት (True)",
+                expAm: "እውነት! ከአንድ በላይ ትንሽ ምልክት ከትልቅ ቁጥር በፊት ሊቀደም አይችልም። 8 የሚጻፈው VIII ተብሎ ነው።",
+                expEn: "True! Only a single smaller numeral can precede a larger one for subtraction."
+            },
+            {
+                id: 51,
+                part: "ክፍል ፫፡ እውነት ወይም ሐሰት (True/False)",
+                type: "tf",
+                question: "51. በግዕዝ ቁጥር '፻' ማለት 10,000 (እልፍ) ማለት ነው።",
+                options: ["እውነት (True)", "ሐሰት (False)"],
+                answer: "ሐሰት (False)",
+                expAm: "ሐሰት! '፻' ማለት 100 (መቶ) ነው፤ 10,000 (እልፍ) ማለት ግን '፼' ነው።",
+                expEn: "False! '፻' represents 100, whereas 10,000 is represented by '፼'."
+            },
+
+            // PART 4: FILL IN THE BLANK (52 to 59)
+            {
+                id: 52,
+                part: "ክፍል ፬፡ ክፍት ቦታ ሙላ (Fill in the Blank)",
+                type: "blank",
+                question: "52. በሮማን ቁጥር ከ 4,000 እና ከዚያ በላይ የሆኑ ቁጥሮችን ለመጻፍ ከምልክቱ በላይ የሚደረገው አግድም መስመር ____________________ (Vinculum) ይባላል።",
+                acceptableAnswers: ["ቪንኩለም", "vinculum", "Vinculum", "ቪንኩለም / Vinculum"],
+                answer: "ቪንኩለም / Vinculum",
+                expAm: "ከምልክቱ በላይ የሚደረገው አግድም መስመር 'ቪንኩለም' (Vinculum) ይባላል።",
+                expEn: "The horizontal line drawn over Roman numerals is termed a Vinculum."
+            },
+            {
+                id: 53,
+                part: "ክፍል ፬፡ ክፍት ቦታ ሙላ (Fill in the Blank)",
+                type: "blank",
+                question: "53. በግዕዝ ቁጥር አጻጻፍ 1,000,000 (አንድ ሚሊዮን) የሚጻፈው ____________________ ተብሎ ነው።",
+                acceptableAnswers: ["፻፼"],
+                answer: "፻፼",
+                expAm: "1,000,000 (አንድ ሚሊዮን) በግዕዝ '፻፼' (100 x 10,000) ተብሎ ይጻፋል።",
+                expEn: "One million is written in Ge'ez as '፻፼'."
+            },
+            {
+                id: 54,
+                part: "ክፍል ፬፡ ክፍት ቦታ ሙላ (Fill in the Blank)",
+                type: "blank",
+                question: "54. በሮማን ቁጥር 'I' ሊቀደም እና ሊቀነስ የሚችለው ከ ____________________ እና ____________________ በፊት ብቻ ነው።",
+                acceptableAnswers: ["V እና X", "V, X", "V and X", "Vና X", "V እና X ብቻ"],
+                answer: "V እና X",
+                expAm: "'I' (1) መቀነስ የሚቻለው ከ V (5) እና X (10) በፊት ብቻ ነው (IV=4, IX=9)።",
+                expEn: "'I' can only be subtracted from V (5) and X (10)."
+            },
+            {
+                id: 55,
+                part: "ክፍል ፬፡ ክፍት ቦታ ሙላ (Fill in the Blank)",
+                type: "blank",
+                question: "55. በግዕዝ ቁጥር '፵፪' የሚወክለው የአረብ ቁጥር ____________________ ነው።",
+                acceptableAnswers: ["42", "አርባ ሁለት"],
+                answer: "42",
+                expAm: "፵ (40) + ፪ (2) = 42።",
+                expEn: "፵ (40) + ፪ (2) equals 42."
+            },
+            {
+                id: 56,
+                part: "ክፍል ፬፡ ክፍት ቦታ ሙላ (Fill in the Blank)",
+                type: "blank",
+                question: "56. በሮማን ቁጥር ስርዓት I, X, C እና M በተከታታይ እስከ ____________________ ጊዜ ብቻ ሊደገሙ ይችላሉ።",
+                acceptableAnswers: ["3", "3 ጊዜ", "ሦስት", "3 (ሦስት)", "three", "Three"],
+                answer: "3 (ሦስት)",
+                expAm: "I, X, C እና M በተከታታይ እስከ 3 (ሦስት) ጊዜ ብቻ ነው ሊደገሙ የሚችሉት።",
+                expEn: "I, X, C, and M can be repeated up to 3 times consecutively."
+            },
+            {
+                id: 57,
+                part: "ክፍል ፬፡ ክፍት ቦታ ሙላ (Fill in the Blank)",
+                type: "blank",
+                question: "57. በግዕዝ ቁጥር '፲፻' የሚያመለክተው ቁጥር ____________________ ነው።",
+                acceptableAnswers: ["1000", "1,000", "አንድ ሺህ", "1000 (አንድ ሺህ)", "1,000 (አንድ ሺህ)"],
+                answer: "1,000 (አንድ ሺህ)",
+                expAm: "፲ (10) x ፻ (100) = 1,000 (አንድ ሺህ)።",
+                expEn: "፲ (10) multiplied by ፻ (100) equals 1,000."
+            },
+            {
+                id: 58,
+                part: "ክፍል ፬፡ ክፍት ቦታ ሙላ (Fill in the Blank)",
+                type: "blank",
+                question: "58. በሮማን ቁጥር 'CM' የሚያመለክተው እሴት ____________________ ነው።",
+                acceptableAnswers: ["900", "ዘጠኝ መቶ"],
+                answer: "900",
+                expAm: "CM ማለት 1,000 - 100 = 900 ማለት ነው።",
+                expEn: "CM represents 1,000 minus 100 = 900."
+            },
+            {
+                id: 59,
+                part: "ክፍል ፬፡ ክፍት ቦታ ሙላ (Fill in the Blank)",
+                type: "blank",
+                question: "59. በግዕዝ ቁጥር ስርዓት '፼' የሚለው ምልክት እሴቱ ____________________ ነው።",
+                acceptableAnswers: ["10000", "10,000", "አስር ሺህ", "እልፍ", "10,000 (እልፍ)"],
+                answer: "10,000 (እልፍ)",
+                expAm: "'፼' (እልፍ) የሚወክለው እሴት 10,000 (አስር ሺህ) ነው።",
+                expEn: "'፼' represents 10,000 (Myriad)."
+            }
+        ];
+
+        let state = {
+            studentName: "",
+            studentId: "",
+            currentIndex: 0,
+            userAnswers: {}, // index -> answer string
+            startTime: null,
+            endTime: null,
+            isNarratorOn: true
+        };
+
+        // Initialize Web Speech API for British Female Voice Narrator
+        let selectedUkVoice = null;
+
+        function initNarratorVoice() {
+            if (!('speechSynthesis' in window)) return;
+            const voices = window.speechSynthesis.getVoices();
+            // Search specifically for UK / en-GB female voices
+            selectedUkVoice = voices.find(v => v.lang === 'en-GB' && (
+                v.name.includes('Female') || 
+                v.name.includes('Hazel') || 
+                v.name.includes('Victoria') || 
+                v.name.includes('Google UK English Female') ||
+                v.name.includes('Sonia')
+            )) || voices.find(v => v.lang === 'en-GB') || voices.find(v => v.lang.startsWith('en'));
+        }
+
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.onvoiceschanged = initNarratorVoice;
+            initNarratorVoice();
+        }
+
+        function toggleNarrator() {
+            state.isNarratorOn = !state.isNarratorOn;
+            const statusEl = document.getElementById('narratorStatus');
+            const iconEl = document.getElementById('narratorIcon');
+            if (state.isNarratorOn) {
+                statusEl.textContent = "Narrator: On (UK)";
+                iconEl.className = "fas fa-volume-up text-brand-500";
+            } else {
+                statusEl.textContent = "Narrator: Off";
+                iconEl.className = "fas fa-volume-mute text-slate-500";
+                window.speechSynthesis.cancel();
+            }
+        }
+
+        function speakText(text) {
+            if (!state.isNarratorOn || !('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            if (selectedUkVoice) {
+                utterance.voice = selectedUkVoice;
+            }
+            utterance.pitch = 1.1; // Female tone
+            utterance.rate = 0.92;  // Clear instructional pace
+            window.speechSynthesis.speak(utterance);
+        }
+
+
+        function startAssessment(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('fullName').value.trim();
+            const idInput = document.getElementById('studentId').value.trim();
+
+            if (!nameInput || !idInput) return;
+
+            state.studentName = nameInput;
+            state.studentId = idInput;
+            state.startTime = new Date();
+
+            document.getElementById('welcomeScreen').classList.add('hidden');
+            document.getElementById('quizScreen').classList.remove('hidden');
+            document.getElementById('quizScreen').classList.add('flex');
+            
+            document.getElementById('studentBadge').classList.remove('hidden');
+            document.getElementById('studentBadge').classList.add('flex');
+            document.getElementById('navStudentName').textContent = nameInput;
+
+            renderJumpGrid();
+            renderQuestion();
+
+            speakText("Welcome " + nameInput + ". Starting the assessment on Ge'ez and Roman numerals.");
+        }
+
+        function renderJumpGrid() {
+            const gridContainer = document.getElementById('jumpGrid');
+            gridContainer.innerHTML = '';
+
+            quizData.forEach((q, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `w-7 h-7 text-xs font-bold rounded-lg flex items-center justify-center transition border ${
+                    state.userAnswers[idx] !== undefined 
+                        ? 'bg-emerald-500 text-white border-emerald-600' 
+                        : 'bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-300'
+                }`;
+                btn.textContent = idx + 1;
+                btn.onclick = () => {
+                    state.currentIndex = idx;
+                    renderQuestion();
+                };
+                gridContainer.appendChild(btn);
+            });
+        }
+
+        function toggleJumpGrid() {
+            const el = document.getElementById('jumpGridContainer');
+            el.classList.toggle('hidden');
+        }
+
+
+        function renderQuestion() {
+            const q = quizData[state.currentIndex];
+            const total = quizData.length;
+
+            // Update Headers & Counters
+            document.getElementById('partBadge').textContent = q.part;
+            document.getElementById('currentQNum').textContent = state.currentIndex + 1;
+            document.getElementById('questionSectionTitle').textContent = q.part;
+            document.getElementById('questionText').textContent = q.question;
+
+            // Progress bar
+            const percent = Math.round(((state.currentIndex + 1) / total) * 100);
+            document.getElementById('progressBar').style.width = percent + '%';
+            document.getElementById('progressPercent').textContent = percent + '%';
+
+            // Reset Explanation box
+            const expBox = document.getElementById('explanationBox');
+            expBox.classList.add('hidden');
+
+            // Render options depending on type
+            const container = document.getElementById('optionsContainer');
+            container.innerHTML = '';
+
+            const currentAnswer = state.userAnswers[state.currentIndex];
+
+            if (q.type === 'mcq' || q.type === 'matching' || q.type === 'tf') {
+                q.options.forEach((optStr) => {
+                    const optionKey = extractOptionKey(optStr, q.type);
+                    const optBtn = document.createElement('button');
+                    optBtn.type = 'button';
+                    
+                    let baseStyle = "w-full text-left p-4 rounded-xl font-medium border text-sm sm:text-base transition-all flex items-center justify-between ";
+                    
+                    if (currentAnswer !== undefined) {
+                        // Question has been answered -> Instant Feedback Highlight
+                        if (optionKey === q.answer || optStr === q.answer) {
+                            baseStyle += "bg-emerald-50 border-emerald-500 text-emerald-900 font-bold shadow-sm";
+                        } else if (currentAnswer === optionKey || currentAnswer === optStr) {
+                            baseStyle += "bg-rose-50 border-rose-500 text-rose-900 font-bold";
+                        } else {
+                            baseStyle += "bg-slate-50 border-slate-200 text-slate-400 opacity-60";
+                        }
+                    } else {
+                        // Unanswered
+                        baseStyle += "bg-slate-50 hover:bg-brand-50 hover:border-brand-300 text-slate-800 border-slate-200";
+                    }
+
+                    optBtn.className = baseStyle;
+                    optBtn.innerHTML = `
+                        <span class="font-ethiopic flex-1">${optStr}</span>
+                        ${currentAnswer !== undefined && (optionKey === q.answer || optStr === q.answer) ? '<i class="fas fa-check-circle text-emerald-600 text-lg ml-2"></i>' : ''}
+                        ${currentAnswer !== undefined && (currentAnswer === optionKey || currentAnswer === optStr) && (optionKey !== q.answer && optStr !== q.answer) ? '<i class="fas fa-times-circle text-rose-500 text-lg ml-2"></i>' : ''}
+                    `;
+
+                    optBtn.onclick = () => selectOption(optionKey || optStr);
+                    container.appendChild(optBtn);
+                });
+            } else if (q.type === 'blank') {
+                const wrapper = document.createElement('div');
+                wrapper.className = "space-y-3";
+                
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.id = 'blankInput';
+                input.placeholder = "መልስዎን እዚህ ይጻፉ... (Type your answer here)";
+                input.value = currentAnswer || '';
+                input.className = "w-full p-4 bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500 text-slate-900 font-medium text-base font-ethiopic";
+                
+                const saveBtn = document.createElement('button');
+                saveBtn.type = 'button';
+                saveBtn.className = "px-5 py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl transition text-sm flex items-center space-x-2";
+                saveBtn.innerHTML = '<i class="fas fa-check"></i> <span>መልስ መዝግብ (Submit Answer)</span>';
+                saveBtn.onclick = () => {
+                    const val = input.value.trim();
+                    if (val) selectOption(val);
+                };
+
+                wrapper.appendChild(input);
+                wrapper.appendChild(saveBtn);
+                container.appendChild(wrapper);
+            }
+
+            // If question has been answered, display instant feedback explanation
+            if (currentAnswer !== undefined) {
+                showInstantExplanation(q, currentAnswer);
+            }
+
+            // Update Back / Next / Submit button visibility
+            document.getElementById('backBtn').disabled = (state.currentIndex === 0);
+
+            const isLast = (state.currentIndex === total - 1);
+            if (isLast) {
+                document.getElementById('nextBtn').classList.add('hidden');
+                document.getElementById('skipBtn').classList.add('hidden');
+                document.getElementById('submitBtn').classList.remove('hidden');
+            } else {
+                document.getElementById('nextBtn').classList.remove('hidden');
+                document.getElementById('skipBtn').classList.remove('hidden');
+                document.getElementById('submitBtn').classList.add('hidden');
+            }
+
+            renderJumpGrid();
+        }
+
+        function extractOptionKey(optStr, type) {
+            if (type === 'mcq') {
+                return optStr.substring(0, 1); // e.g. "A" from "A. የዜሮ..."
+            }
+            if (type === 'matching') {
+                return optStr.substring(0, 1); // e.g. "ሀ" from "ሀ. MMXXVI"
+            }
+            return optStr;
+        }
+
+        function selectOption(selected) {
+            state.userAnswers[state.currentIndex] = selected;
+            renderQuestion();
+        }
+
+
+        function showInstantExplanation(q, userAns) {
+            const expBox = document.getElementById('explanationBox');
+            const titleEl = document.getElementById('feedbackTitle');
+            const amEl = document.getElementById('amharicExplanation');
+            const enEl = document.getElementById('englishExplanation');
+
+            let isCorrect = false;
+
+            if (q.type === 'blank') {
+                isCorrect = q.acceptableAnswers.some(ans => ans.toLowerCase() === userAns.toLowerCase());
+            } else {
+                isCorrect = (userAns === q.answer);
+            }
+
+            if (isCorrect) {
+                expBox.className = "rounded-xl p-5 border bg-emerald-50/90 border-emerald-200 text-emerald-950 shadow-sm";
+                titleEl.className = "flex items-center space-x-2 font-bold mb-2 text-emerald-800 text-base";
+                titleEl.innerHTML = '<i class="fas fa-circle-check text-emerald-600 text-xl"></i> <span>ትክክል! (Correct Answer)</span>';
+            } else {
+                expBox.className = "rounded-xl p-5 border bg-rose-50/90 border-rose-200 text-rose-950 shadow-sm";
+                titleEl.className = "flex items-center space-x-2 font-bold mb-2 text-rose-800 text-base";
+                titleEl.innerHTML = `<i class="fas fa-circle-xmark text-rose-600 text-xl"></i> <span>ስህተት! (Incorrect) — ትክክለኛው መልስ፡ <strong class="underline">${q.answer}</strong></span>`;
+            }
+
+            amEl.textContent = q.expAm;
+            enEl.textContent = q.expEn;
+
+            expBox.classList.remove('hidden');
+
+            // Audio narration of explanation if enabled
+            if (state.isNarratorOn) {
+                const speechText = (isCorrect ? "Correct! " : "Incorrect. The correct answer is " + q.answer + ". ") + q.expEn;
+                speakText(speechText);
+            }
+        }
+
+        function readActiveQuestion() {
+            const q = quizData[state.currentIndex];
+            const speechText = "Question " + (state.currentIndex + 1) + ". " + q.question + ". Explanation: " + q.expEn;
+            speakText(speechText);
+        }
+
+        function nextQuestion(isSkip = false) {
+            if (state.currentIndex < quizData.length - 1) {
+                state.currentIndex++;
+                renderQuestion();
+            }
+        }
+
+        function prevQuestion() {
+            if (state.currentIndex > 0) {
+                state.currentIndex--;
+                renderQuestion();
+            }
+        }
+
+
+        function confirmSubmitQuiz() {
+            const unanswered = quizData.length - Object.keys(state.userAnswers).length;
+            if (unanswered > 0) {
+                if (!confirm(`ገና ያልተመለሱ ${unanswered} ጥያቄዎች አሉ። እርግጠኛ ነዎት ፈተናውን ማስረከብ ይፈልጋሉ? (You have ${unanswered} unanswered questions. Submit anyway?)`)) {
+                    return;
+                }
+            }
+            submitQuiz();
+        }
+
+        function submitQuiz() {
+            state.endTime = new Date();
+            
+            // Calculate Scores
+            let totalCorrect = 0;
+            let mcqCorrect = 0;
+            let matchCorrect = 0;
+            let tfCorrect = 0;
+            let blankCorrect = 0;
+
+            quizData.forEach((q, idx) => {
+                const userAns = state.userAnswers[idx];
+                if (userAns !== undefined) {
+                    let isRight = false;
+                    if (q.type === 'blank') {
+                        isRight = q.acceptableAnswers.some(a => a.toLowerCase() === userAns.toLowerCase());
+                    } else {
+                        isRight = (userAns === q.answer);
+                    }
+
+                    if (isRight) {
+                        totalCorrect++;
+                        if (q.type === 'mcq') mcqCorrect++;
+                        else if (q.type === 'matching') matchCorrect++;
+                        else if (q.type === 'tf') tfCorrect++;
+                        else if (q.type === 'blank') blankCorrect++;
+                    }
+                }
+            });
+
+            const totalQ = quizData.length;
+            const percentage = Math.round((totalCorrect / totalQ) * 100);
+
+            // Time calculation
+            const timeDiff = Math.floor((state.endTime - state.startTime) / 1000);
+            const mins = Math.floor(timeDiff / 60);
+            const secs = timeDiff % 60;
+            const timeStr = `${mins}m ${secs}s`;
+
+            // Grade Letter
+            let grade = 'F';
+            if (percentage >= 90) grade = 'A+';
+            else if (percentage >= 80) grade = 'A';
+            else if (percentage >= 70) grade = 'B';
+            else if (percentage >= 60) grade = 'C';
+            else if (percentage >= 50) grade = 'D';
+
+            // Populate Results Dashboard
+            document.getElementById('resStudentName').textContent = state.studentName;
+            document.getElementById('resStudentId').textContent = state.studentId;
+            document.getElementById('resPercentage').textContent = percentage + '%';
+            document.getElementById('resGradeBadge').textContent = 'Grade: ' + grade;
+            document.getElementById('resScoreFraction').textContent = `${totalCorrect} / ${totalQ}`;
+            document.getElementById('resTimeTaken').textContent = timeStr;
+
+            // Section Breakdown UI
+            document.getElementById('mcqScore').textContent = `${mcqCorrect} / 40`;
+            document.getElementById('mcqBar').style.width = `${Math.round((mcqCorrect/40)*100)}%`;
+
+            document.getElementById('matchScore').textContent = `${matchCorrect} / 6`;
+            document.getElementById('matchBar').style.width = `${Math.round((matchCorrect/6)*100)}%`;
+
+            document.getElementById('tfScore').textContent = `${tfCorrect} / 5`;
+            document.getElementById('tfBar').style.width = `${Math.round((tfCorrect/5)*100)}%`;
+
+            document.getElementById('blankScore').textContent = `${blankCorrect} / 8`;
+            document.getElementById('blankBar').style.width = `${Math.round((blankCorrect/8)*100)}%`;
+
+            // Populate Detailed Review
+            renderReviewList();
+
+            // Display Results Screen
+            document.getElementById('quizScreen').classList.add('hidden');
+            document.getElementById('resultsScreen').classList.remove('hidden');
+            document.getElementById('resultsScreen').classList.add('flex');
+
+            speakText(`Assessment submitted. Your final score is ${totalCorrect} out of 59, or ${percentage} percent.`);
+        }
+
+
+        function renderReviewList() {
+            const container = document.getElementById('reviewContainer');
+            container.innerHTML = '';
+
+            quizData.forEach((q, idx) => {
+                const userAns = state.userAnswers[idx] || "ያልተመለሰ (Not Answered)";
+                let isRight = false;
+
+                if (q.type === 'blank') {
+                    isRight = q.acceptableAnswers.some(a => a.toLowerCase() === userAns.toLowerCase());
+                } else {
+                    isRight = (userAns === q.answer);
+                }
+
+                const item = document.createElement('div');
+                item.className = "pt-4 first:pt-0 space-y-2";
+                item.innerHTML = `
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="space-y-1">
+                            <span class="text-xs font-bold uppercase ${isRight ? 'text-emerald-600' : 'text-rose-600'}">
+                                ${idx + 1}. ${q.part}
+                            </span>
+                            <h4 class="font-bold text-slate-900 text-sm sm:text-base font-ethiopic">${q.question}</h4>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${isRight ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                            ${isRight ? 'ትክክል (Correct)' : 'ስህተት (Incorrect)'}
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm pt-1">
+                        <div class="p-2.5 rounded-lg border ${isRight ? 'bg-emerald-50/50 border-emerald-200' : 'bg-rose-50/50 border-rose-200'}">
+                            <span class="font-semibold text-slate-500 block">የእርስዎ መልስ (Your Answer):</span>
+                            <span class="font-bold font-ethiopic ${isRight ? 'text-emerald-800' : 'text-rose-800'}">${userAns}</span>
+                        </div>
+                        <div class="p-2.5 rounded-lg border bg-slate-50 border-slate-200">
+                            <span class="font-semibold text-slate-500 block">ትክክለኛ መልስ (Correct Answer):</span>
+                            <span class="font-bold text-slate-900 font-ethiopic">${q.answer}</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 text-xs text-slate-700 space-y-1">
+                        <div><strong class="text-slate-900">አማርኛ:</strong> ${q.expAm}</div>
+                        <div class="italic"><strong class="text-slate-900 not-italic">English:</strong> ${q.expEn}</div>
+                    </div>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+
+        function sendScoreEmail() {
+            const recipient = "mesayferedegn2@gmail.com";
+            const subject = encodeURIComponent(`Assessment Results: ${state.studentName} (ID: ${state.studentId}) - Ge'ez & Roman Numerals`);
+            
+            const totalQ = quizData.length;
+            let totalCorrect = 0;
+            quizData.forEach((q, idx) => {
+                const userAns = state.userAnswers[idx];
+                if (userAns !== undefined) {
+                    if (q.type === 'blank') {
+                        if (q.acceptableAnswers.some(a => a.toLowerCase() === userAns.toLowerCase())) totalCorrect++;
+                    } else if (userAns === q.answer) {
+                        totalCorrect++;
+                    }
+                }
+            });
+
+            const percent = Math.round((totalCorrect / totalQ) * 100);
+
+            let bodyText = `የግዕዝ እና የሮማን ቁጥሮች ፈተና - Assessment Results\n\n`;
+            bodyText += `Student Name: ${state.studentName}\n`;
+            bodyText += `Student ID: ${state.studentId}\n`;
+            bodyText += `Score: ${totalCorrect} / ${totalQ} (${percent}%)\n`;
+            bodyText += `Date: ${new Date().toLocaleString()}\n\n`;
+            bodyText += `----------------------------------------\n`;
+            bodyText += `DETAILED RESPONSES:\n\n`;
+
+            quizData.forEach((q, idx) => {
+                const ans = state.userAnswers[idx] || "N/A";
+                bodyText += `Q${idx + 1}: ${q.question}\n`;
+                bodyText += `Student Answer: ${ans} | Correct Answer: ${q.answer}\n\n`;
+            });
+
+            const mailtoUrl = `mailto:${recipient}?subject=${subject}&body=${encodeURIComponent(bodyText)}`;
+            window.location.href = mailtoUrl;
+        }
+
+        function restartAssessment() {
+            if (confirm("እርግጠኛ ነዎት ፈተናውን እንደገና መጀመር ይፈልጋሉ? (Are you sure you want to restart?)")) {
+                state.currentIndex = 0;
+                state.userAnswers = {};
+                document.getElementById('resultsScreen').classList.add('hidden');
+                document.getElementById('welcomeScreen').classList.remove('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
